@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>媒體識讀(1151)期末成果發表</title>
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <!-- Google Fonts: Noto Sans TC + Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 頂部報頭 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="badge-row">
+        <span class="badge-pill">
+          <i class="fa-solid fa-clapperboard"></i>
+          1151 學期期末成發互動平臺
+        </span>
+        <a
+          class="platform-link"
+          href="https://script.google.com/macros/s/AKfycbwQU72_4QCOaFJ9XHjlubs_3DuOXlEbRDwXPyluc1bf_dAiGC15RYVD1qQ6F0NjGzOL/exec"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-solid fa-up-right-from-square"></i>
+          <span>新北市立雙溪高中媒識好演力短影音大平臺系統</span>
+        </a>
+      </div>
+
+      <div class="header-main">
+        <div class="header-title-group">
+          <h1 class="site-title">
+            <i class="fa-solid fa-tv title-icon"></i>
+            <span>媒體識讀(1151)期末成果發表</span>
+          </h1>
+          <p class="site-subtitle">
+            <i class="fa-solid fa-circle-question"></i>
+            點擊下方 4×4 神秘宮格觀看短影音，影片將在揭曉答案前自動暫停——你能猜出這部作品探討的媒體識讀主題嗎？
+          </p>
+        </div>
+
+        <!-- 頁首右側選修課成員裝飾合照 -->
+        <div class="header-members" aria-label="媒體識讀 1151 選修課成員合照">
+          <div class="members-stage">
+            <img
+              src="image/媒體識讀1151選修課成員.png"
+              alt="媒體識讀1151選修課成員合照"
+              class="members-photo"
+              draggable="false"
+            />
+            <div class="members-hotspots" id="membersHotspots">
+              <button type="button" class="member-hotspot" data-member="0" style="left: 4%; width: 16%; top: 20%; height: 75%;" aria-label="203 班 02 號 林政傑">
+                <span class="member-tooltip"><i class="fa-solid fa-id-badge"></i> 203 班 02 號 林政傑</span>
+              </button>
+              <button type="button" class="member-hotspot" data-member="1" style="left: 20%; width: 15%; top: 14%; height: 78%;" aria-label="203 班 01 號 林奕廷">
+                <span class="member-tooltip"><i class="fa-solid fa-id-badge"></i> 203 班 01 號 林奕廷</span>
+              </button>
+              <button type="button" class="member-hotspot" data-member="2" style="left: 35%; width: 15%; top: 20%; height: 75%;" aria-label="202 班 01 號 林建榕">
+                <span class="member-tooltip"><i class="fa-solid fa-id-badge"></i> 202 班 01 號 林建榕</span>
+              </button>
+              <button type="button" class="member-hotspot" data-member="3" style="left: 50%; width: 15%; top: 24%; height: 72%;" aria-label="201 班 04 號 黃子賢">
+                <span class="member-tooltip"><i class="fa-solid fa-id-badge"></i> 201 班 04 號 黃子賢</span>
+              </button>
+              <button type="button" class="member-hotspot" data-member="4" style="left: 65%; width: 14%; top: 16%; height: 76%;" aria-label="204 班 05 號 盧錦旋">
+                <span class="member-tooltip"><i class="fa-solid fa-id-badge"></i> 204 班 05 號 盧錦旋</span>
+              </button>
+              <button type="button" class="member-hotspot" data-member="5" style="left: 79%; width: 17%; top: 22%; height: 74%;" aria-label="204 班 04 號 葉旭恩">
+                <span class="member-tooltip"><i class="fa-solid fa-id-badge"></i> 204 班 04 號 葉旭恩</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 合照下方低調媒體識讀標語彩蛋 -->
+          <div id="memberSloganBar" class="member-slogan-bar" role="status" aria-live="polite">
+            <i class="fa-solid fa-quote-left slogan-icon" aria-hidden="true"></i>
+            <p id="sloganText" class="slogan-text">別只看見舞臺上的成功者，沒被看見的失敗數據才是真相的另一半。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主控臺與狀態列 -->
+  <main class="container main-content">
+    <section class="control-bar" aria-label="互動控制列">
+      <div class="stats-group">
+        <div class="stat-chip">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>已揭曉進度：</span>
+          <strong id="revealedCount">0 / 16</strong>
+        </div>
+        <div class="stat-chip stat-score">
+          <i class="fa-solid fa-trophy"></i>
+          <span>猜對題數：</span>
+          <strong id="correctCount">0</strong>
+        </div>
+      </div>
+
+      <div class="actions-group">
+        <button id="btnRandom" class="btn btn-primary" type="button">
+          <i class="fa-solid fa-shuffle"></i>
+          <span>隨機抽一題</span>
+        </button>
+
+        <div class="stop-offset-control" title="設定影片結束前幾秒自動暫停，避免提前暴雷">
+          <label for="stopBeforeInput">
+            <i class="fa-solid fa-hourglass-half"></i>
+            <span>結尾前</span>
+          </label>
+          <input
+            id="stopBeforeInput"
+            type="number"
+            min="1"
+            max="30"
+            step="0.5"
+            value="5"
+          />
+          <span>秒暫停</span>
+        </div>
+
+        <button id="btnSoundToggle" class="btn btn-ghost" type="button" title="切換互動音效">
+          <i class="fa-solid fa-volume-high"></i>
+          <span class="btn-label-hide-sm">音效開</span>
+        </button>
+
+        <button id="btnRevealAll" class="btn btn-ghost" type="button" title="顯示全部主題名稱">
+          <i class="fa-solid fa-eye"></i>
+          <span class="btn-label-hide-sm">全部揭曉</span>
+        </button>
+
+        <button id="btnResetAll" class="btn btn-danger-ghost" type="button" title="重新洗牌並隱藏所有答案">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span class="btn-label-hide-sm">重置盲盒</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4x4 宮格區 -->
+    <section class="grid-section" aria-label="4x4 短影音互動宮格">
+      <div id="videoGrid" class="video-grid">
+        <!-- 由 JS 動態生成 16 格 -->
+      </div>
+    </section>
+
+    <!-- 完整作品平臺推薦區 -->
+    <section class="platform-banner" aria-label="作品大平臺連結">
+      <div class="platform-banner-content">
+        <div class="platform-banner-icon">
+          <i class="fa-solid fa-film"></i>
+        </div>
+        <div class="platform-banner-text">
+          <h2>完整成果作品收錄</h2>
+          <p>想瀏覽更多同學們的精彩短影音與完整評量作品嗎？歡迎前往專屬平臺探索！</p>
+        </div>
+      </div>
+      <a
+        class="btn btn-accent platform-banner-btn"
+        href="https://script.google.com/macros/s/AKfycbwQU72_4QCOaFJ9XHjlubs_3DuOXlEbRDwXPyluc1bf_dAiGC15RYVD1qQ6F0NjGzOL/exec"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fa-solid fa-rocket"></i>
+        <span>前往 新北市立雙溪高中媒識好演力短影音大平臺系統</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- 互動播放與猜題 Modal -->
+  <div
+    id="quizModal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="modalNumberBadge" class="modal-badge">
+            <i class="fa-solid fa-hashtag"></i>
+            <span>01</span>
+          </span>
+          <h2 id="modalTitle" class="modal-title">神秘短影音挑戰</h2>
+        </div>
+        <button id="btnCloseModal" class="btn-icon" type="button" aria-label="關閉視窗">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 影片播放區 -->
+        <div class="video-stage">
+          <video
+            id="modalVideo"
+            playsinline
+            preload="metadata"
+            controlsList="nodownload"
+          ></video>
+
+          <!-- 暫停猜題遮罩 -->
+          <div id="pauseQuizOverlay" class="pause-overlay" hidden>
+            <div class="pause-card">
+              <div class="pause-icon">
+                <i class="fa-solid fa-hand"></i>
+              </div>
+              <h3>先別急著看答案！</h3>
+              <p>影片已於揭曉前自動暫停，請現場觀眾猜猜看主題是什麼？</p>
+              <button id="btnRewatchClip" class="btn btn-ghost btn-sm" type="button">
+                <i class="fa-solid fa-backward-step"></i>
+                <span>重看本題片段</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 隱藏進度條提示（防暴雷模式） -->
+          <div id="spoilerGuardBar" class="spoiler-bar">
+            <div class="spoiler-bar-left">
+              <button id="btnPlayPause" class="btn-mini" type="button" aria-label="播放或暫停">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <button id="btnReplayFromStart" class="btn-mini" type="button" title="從頭播放">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+              <span id="timeDisplay" class="time-text">00:00 / --:--</span>
+            </div>
+            <div
+              id="spoilerProgressTrack"
+              class="spoiler-progress-track"
+              role="slider"
+              aria-label="影片播放進度條"
+              title="可點擊或拖曳調整進度（未揭曉前限制於答案揭曉前）"
+            >
+              <div id="spoilerProgressFill" class="spoiler-progress-fill"></div>
+              <div id="spoilerProgressThumb" class="spoiler-progress-thumb"></div>
+            </div>
+            <div class="spoiler-bar-right">
+              <span id="guardStatusTag" class="guard-tag">
+                <i class="fa-solid fa-lock"></i>
+                <span>防暴雷保護中</span>
+              </span>
+              <button id="btnFullscreen" class="btn-mini" type="button" title="全螢幕">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 合照下方低調媒體識讀標語彩蛋 -->
+          <div id="memberSloganBar" class="member-slogan-bar" role="status" aria-live="polite">
+            <i class="fa-solid fa-quote-left slogan-icon" aria-hidden="true"></i>
+            <p id="sloganText" class="slogan-text">別只看見舞臺上的成功者，沒被看見的失敗數據才是真相的另一半。</p>
+          </div>
+        </div>
+
+        <!-- 右側 / 下方互動猜題面板 -->
+        <div class="quiz-panel">
+          <div class="quiz-panel-header">
+            <h3>
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>互動猜題區</span>
+            </h3>
+            <span id="quizHintStatus" class="hint-status">請先觀看影片再作答</span>
+          </div>
+
+          <!-- 四選一選項 -->
+          <div id="optionsList" class="options-list">
+            <!-- 由 JS 動態產生 4 個選項 -->
+          </div>
+
+          <!-- 回饋訊息 -->
+          <div id="feedbackBox" class="feedback-box" hidden></div>
+
+          <!-- 主持人控制按鈕 -->
+          <div class="modal-actions">
+            <button id="btnRevealAnswer" class="btn btn-accent btn-full" type="button">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>揭曉答案並播放結尾</span>
+            </button>
+            <button id="btnNextRandom" class="btn btn-primary btn-full" type="button">
+              <i class="fa-solid fa-forward-step"></i>
+              <span>挑戰下一題（隨機）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="social-row">
+        <a
+          class="fb-link"
+          href="https://www.facebook.com/happyliyuchilltiger/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="FB粉絲專頁 快樂鯉魚秋老虎"
+        >
+          <i class="fa-brands fa-facebook"></i>
+          <span>快樂鯉魚秋老虎</span>
+        </a>
+      </div>
+      <p class="copyright">Copyright &copy; Liyuchiutiger Gongminshen</p>
+    </div>
+  </footer>
+
+  <!-- 左下角可拖曳吉祥物 -->
+  <div
+    id="mascotWidget"
+    class="mascot-widget"
+    title="可拖曳移動的吉祥物：快樂鯉魚秋老虎"
+    aria-label="可拖曳吉祥物"
+  >
+    <img
+      src="image/LiyuChillGuy.svg"
+      alt="快樂鯉魚秋老虎吉祥物"
+      draggable="false"
+    />
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
